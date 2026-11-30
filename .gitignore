@@ -1,0 +1,7 @@
+# Build outputs
+*.exe
+*.exp
+*.lib
+*.obj
+*.pdb
+my_tc

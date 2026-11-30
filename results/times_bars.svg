@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="822" viewBox="0 0 1000 822">
+<rect width="1000" height="822" fill="#ffffff"/>
+<text x="24.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">The GPU beats the same algorithm on the CPU, but rarely beats DFS</text>
+<text x="24.0" y="64.0" font-size="15" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Time per graph, fastest of 3 runs · ordered by number of rounds · log scale, bars start at 0.1 ms</text>
+<rect x="24" y="84" width="14" height="14" rx="3" fill="#257de0"/>
+<text x="46.0" y="96.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GPU (semi-naïve)</text>
+<rect x="211.2" y="84" width="14" height="14" rx="3" fill="#f47230"/>
+<text x="233.2" y="96.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">CPU semi-naïve</text>
+<rect x="382.0" y="84" width="14" height="14" rx="3" fill="#00b894"/>
+<text x="404.0" y="96.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">CPU DFS</text>
+<line x1="170.0" y1="110" x2="170.0" y2="762" stroke="#c2c2c2" stroke-width="1"/>
+<text x="170.0" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.1 ms</text>
+<line x1="301.7" y1="110" x2="301.7" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="301.7" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1 ms</text>
+<line x1="433.3" y1="110" x2="433.3" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="433.3" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10 ms</text>
+<line x1="565.0" y1="110" x2="565.0" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="565.0" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100 ms</text>
+<line x1="696.7" y1="110" x2="696.7" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="696.7" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1 s</text>
+<line x1="828.3" y1="110" x2="828.3" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="828.3" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10 s</text>
+<line x1="960.0" y1="110" x2="960.0" y2="762" stroke="#e7e7e7" stroke-width="1"/>
+<text x="960.0" y="782.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100 s</text>
+<text x="565.0" y="806.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">time (log scale)</text>
+<text x="158.0" y="141.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">wiki-Vote</text>
+<text x="158.0" y="154.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10 rounds</text>
+<path d="M170.0 123.0 H666.0 Q669.0 123.0 669.0 126.0 V130.0 Q669.0 133.0 666.0 133.0 H170.0 Z" fill="#257de0"><title>wiki-Vote: GPU (semi-naïve) 616 ms</title></path>
+<path d="M170.0 135.0 H844.9 Q847.9 135.0 847.9 138.0 V142.0 Q847.9 145.0 844.9 145.0 H170.0 Z" fill="#f47230"><title>wiki-Vote: CPU semi-naïve 14,081 ms</title></path>
+<path d="M170.0 147.0 H621.7 Q624.7 147.0 624.7 150.0 V154.0 Q624.7 157.0 621.7 157.0 H170.0 Z" fill="#00b894"><title>wiki-Vote: CPU DFS 284 ms</title></path>
+<text x="158.0" y="189.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">ego-Facebook</text>
+<text x="158.0" y="202.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">17 rounds</text>
+<path d="M170.0 171.0 H584.7 Q587.7 171.0 587.7 174.0 V178.0 Q587.7 181.0 584.7 181.0 H170.0 Z" fill="#257de0"><title>ego-Facebook: GPU (semi-naïve) 149 ms</title></path>
+<path d="M170.0 183.0 H747.2 Q750.2 183.0 750.2 186.0 V190.0 Q750.2 193.0 747.2 193.0 H170.0 Z" fill="#f47230"><title>ego-Facebook: CPU semi-naïve 2,552 ms</title></path>
+<path d="M170.0 195.0 H538.3 Q541.3 195.0 541.3 198.0 V202.0 Q541.3 205.0 538.3 205.0 H170.0 Z" fill="#00b894"><title>ego-Facebook: CPU DFS 66 ms</title></path>
+<text x="158.0" y="237.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">CA-HepTh</text>
+<text x="158.0" y="250.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">18 rounds</text>
+<path d="M170.0 219.0 H705.6 Q708.6 219.0 708.6 222.0 V226.0 Q708.6 229.0 705.6 229.0 H170.0 Z" fill="#257de0"><title>CA-HepTh: GPU (semi-naïve) 1,232 ms</title></path>
+<path d="M170.0 231.0 H894.0 Q897.0 231.0 897.0 234.0 V238.0 Q897.0 241.0 894.0 241.0 H170.0 Z" fill="#f47230"><title>CA-HepTh: CPU semi-naïve 33,218 ms</title></path>
+<path d="M170.0 243.0 H731.3 Q734.3 243.0 734.3 246.0 V250.0 Q734.3 253.0 731.3 253.0 H170.0 Z" fill="#00b894"><title>CA-HepTh: CPU DFS 1,931 ms</title></path>
+<text x="158.0" y="285.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">p2p-Gnutella09</text>
+<text x="158.0" y="298.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">20 rounds</text>
+<path d="M170.0 267.0 H622.7 Q625.7 267.0 625.7 270.0 V274.0 Q625.7 277.0 622.7 277.0 H170.0 Z" fill="#257de0"><title>p2p-Gnutella09: GPU (semi-naïve) 289 ms</title></path>
+<path d="M170.0 279.0 H784.5 Q787.5 279.0 787.5 282.0 V286.0 Q787.5 289.0 784.5 289.0 H170.0 Z" fill="#f47230"><title>p2p-Gnutella09: CPU semi-naïve 4,896 ms</title></path>
+<path d="M170.0 291.0 H624.3 Q627.3 291.0 627.3 294.0 V298.0 Q627.3 301.0 624.3 301.0 H170.0 Z" fill="#00b894"><title>p2p-Gnutella09: CPU DFS 297 ms</title></path>
+<text x="158.0" y="333.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">p2p-Gnutella04</text>
+<text x="158.0" y="346.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">26 rounds</text>
+<path d="M170.0 315.0 H675.6 Q678.6 315.0 678.6 318.0 V322.0 Q678.6 325.0 675.6 325.0 H170.0 Z" fill="#257de0"><title>p2p-Gnutella04: GPU (semi-naïve) 729 ms</title></path>
+<path d="M170.0 327.0 H847.5 Q850.5 327.0 850.5 330.0 V334.0 Q850.5 337.0 847.5 337.0 H170.0 Z" fill="#f47230"><title>p2p-Gnutella04: CPU semi-naïve 14,736 ms</title></path>
+<path d="M170.0 339.0 H681.1 Q684.1 339.0 684.1 342.0 V346.0 Q684.1 349.0 681.1 349.0 H170.0 Z" fill="#00b894"><title>p2p-Gnutella04: CPU DFS 802 ms</title></path>
+<line x1="50" y1="367.0" x2="960" y2="367.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="960.0" y="363.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">↑ shallow (10–26 rounds)   ↓ deep (53+ rounds)</text>
+<text x="158.0" y="403.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">cti</text>
+<text x="158.0" y="416.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">53 rounds</text>
+<path d="M170.0 385.0 H600.7 Q603.7 385.0 603.7 388.0 V392.0 Q603.7 395.0 600.7 395.0 H170.0 Z" fill="#257de0"><title>cti: GPU (semi-naïve) 197 ms</title></path>
+<path d="M170.0 397.0 H712.3 Q715.3 397.0 715.3 400.0 V404.0 Q715.3 407.0 712.3 407.0 H170.0 Z" fill="#f47230"><title>cti: CPU semi-naïve 1,386 ms</title></path>
+<path d="M170.0 409.0 H510.9 Q513.9 409.0 513.9 412.0 V416.0 Q513.9 419.0 510.9 419.0 H170.0 Z" fill="#00b894"><title>cti: CPU DFS 41 ms</title></path>
+<text x="158.0" y="451.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">TG.cedge</text>
+<text x="158.0" y="464.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">58 rounds</text>
+<path d="M170.0 433.0 H508.0 Q511.0 433.0 511.0 436.0 V440.0 Q511.0 443.0 508.0 443.0 H170.0 Z" fill="#257de0"><title>TG.cedge: GPU (semi-naïve) 39 ms</title></path>
+<path d="M170.0 445.0 H550.6 Q553.6 445.0 553.6 448.0 V452.0 Q553.6 455.0 550.6 455.0 H170.0 Z" fill="#f47230"><title>TG.cedge: CPU semi-naïve 82 ms</title></path>
+<path d="M170.0 457.0 H379.3 Q382.3 457.0 382.3 460.0 V464.0 Q382.3 467.0 379.3 467.0 H170.0 Z" fill="#00b894"><title>TG.cedge: CPU DFS 4.1 ms</title></path>
+<text x="158.0" y="499.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">OL.cedge</text>
+<text x="158.0" y="512.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">64 rounds</text>
+<path d="M170.0 481.0 H478.7 Q481.7 481.0 481.7 484.0 V488.0 Q481.7 491.0 478.7 491.0 H170.0 Z" fill="#257de0"><title>OL.cedge: GPU (semi-naïve) 23 ms</title></path>
+<path d="M170.0 493.0 H485.6 Q488.6 493.0 488.6 496.0 V500.0 Q488.6 503.0 485.6 503.0 H170.0 Z" fill="#f47230"><title>OL.cedge: CPU semi-naïve 26 ms</title></path>
+<path d="M170.0 505.0 H292.6 Q295.6 505.0 295.6 508.0 V512.0 Q295.6 515.0 292.6 515.0 H170.0 Z" fill="#00b894"><title>OL.cedge: CPU DFS 0.9 ms</title></path>
+<text x="158.0" y="547.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">fe_sphere</text>
+<text x="158.0" y="560.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">188 rounds</text>
+<path d="M170.0 529.0 H776.3 Q779.3 529.0 779.3 532.0 V536.0 Q779.3 539.0 776.3 539.0 H170.0 Z" fill="#257de0"><title>fe_sphere: GPU (semi-naïve) 4,245 ms</title></path>
+<path d="M170.0 541.0 H907.4 Q910.4 541.0 910.4 544.0 V548.0 Q910.4 551.0 907.4 551.0 H170.0 Z" fill="#f47230"><title>fe_sphere: CPU semi-naïve 42,007 ms</title></path>
+<path d="M170.0 553.0 H684.8 Q687.8 553.0 687.8 556.0 V560.0 Q687.8 563.0 684.8 563.0 H170.0 Z" fill="#00b894"><title>fe_sphere: CPU DFS 856 ms</title></path>
+<text x="158.0" y="595.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">fe_body</text>
+<text x="158.0" y="608.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">188 rounds</text>
+<path d="M170.0 577.0 H821.9 Q824.9 577.0 824.9 580.0 V584.0 Q824.9 587.0 821.9 587.0 H170.0 Z" fill="#257de0"><title>fe_body: GPU (semi-naïve) 9,412 ms</title></path>
+<path d="M170.0 589.0 H956.8 Q959.8 589.0 959.8 592.0 V596.0 Q959.8 599.0 956.8 599.0 H170.0 Z" fill="#f47230"><title>fe_body: CPU semi-naïve 99,649 ms</title></path>
+<path d="M170.0 601.0 H744.3 Q747.3 601.0 747.3 604.0 V608.0 Q747.3 611.0 744.3 611.0 H170.0 Z" fill="#00b894"><title>fe_body: CPU DFS 2,426 ms</title></path>
+<text x="158.0" y="643.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">cal.cedge</text>
+<text x="158.0" y="656.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">195 rounds</text>
+<path d="M170.0 625.0 H574.3 Q577.3 625.0 577.3 628.0 V632.0 Q577.3 635.0 574.3 635.0 H170.0 Z" fill="#257de0"><title>cal.cedge: GPU (semi-naïve) 124 ms</title></path>
+<path d="M170.0 637.0 H608.8 Q611.8 637.0 611.8 640.0 V644.0 Q611.8 647.0 608.8 647.0 H170.0 Z" fill="#f47230"><title>cal.cedge: CPU semi-naïve 227 ms</title></path>
+<path d="M170.0 649.0 H357.5 Q360.5 649.0 360.5 652.0 V656.0 Q360.5 659.0 357.5 659.0 H170.0 Z" fill="#00b894"><title>cal.cedge: CPU DFS 2.8 ms</title></path>
+<text x="158.0" y="691.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">SF.cedge</text>
+<text x="158.0" y="704.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">287 rounds</text>
+<path d="M170.0 673.0 H799.2 Q802.2 673.0 802.2 676.0 V680.0 Q802.2 683.0 799.2 683.0 H170.0 Z" fill="#257de0"><title>SF.cedge: GPU (semi-naïve) 6,335 ms</title></path>
+<path d="M170.0 685.0 H925.4 Q928.4 685.0 928.4 688.0 V692.0 Q928.4 695.0 925.4 695.0 H170.0 Z" fill="#f47230"><title>SF.cedge: CPU semi-naïve 57,535 ms</title></path>
+<path d="M170.0 697.0 H682.5 Q685.5 697.0 685.5 700.0 V704.0 Q685.5 707.0 682.5 707.0 H170.0 Z" fill="#00b894"><title>SF.cedge: CPU DFS 823 ms</title></path>
+<text x="158.0" y="739.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">luxembourg_osm</text>
+<text x="158.0" y="752.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">426 rounds</text>
+<path d="M170.0 721.0 H692.5 Q695.5 721.0 695.5 724.0 V728.0 Q695.5 731.0 692.5 731.0 H170.0 Z" fill="#257de0"><title>luxembourg_osm: GPU (semi-naïve) 980 ms</title></path>
+<path d="M170.0 733.0 H797.8 Q800.8 733.0 800.8 736.0 V740.0 Q800.8 743.0 797.8 743.0 H170.0 Z" fill="#f47230"><title>luxembourg_osm: CPU semi-naïve 6,176 ms</title></path>
+<path d="M170.0 745.0 H488.8 Q491.8 745.0 491.8 748.0 V752.0 Q491.8 755.0 488.8 755.0 H170.0 Z" fill="#00b894"><title>luxembourg_osm: CPU DFS 28 ms</title></path>
+</svg>

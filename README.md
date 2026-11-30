@@ -18,6 +18,8 @@ Unlike the paper, which uses a hash table for the edge lookup, this version uses
 
 The program also checks its answer against a simple CPU depth-first search (graphs up to 250k edges) and times both.
 
+[`cpu_seminaive.cpp`](cpu_seminaive.cpp) runs the **same semi-naïve algorithm on one CPU core** (`std::sort`, `std::unique`, `std::set_difference`, `std::set_union` in place of Thrust), so the GPU can also be compared against the same algorithm, not only against DFS.
+
 ## Build and run
 
 Requires an NVIDIA GPU and the CUDA Toolkit (C++17; tested with CUDA 13.4).
@@ -37,6 +39,13 @@ nvcc -O3 my_tc.cu -o my_tc -std=c++17 -arch=native
 
 Keep `-O3`: without it, nvcc compiles the host code (including the CPU check) without optimization.
 
+**CPU semi-naïve baseline** (plain C++17, no CUDA):
+
+```bash
+cl /O2 /EHsc /std:c++17 cpu_seminaive.cpp      # Windows (MSVC)
+g++ -O3 -std=c++17 cpu_seminaive.cpp -o cpu_seminaive   # Linux
+```
+
 **Run:**
 
 ```bash
@@ -44,31 +53,45 @@ Keep `-O3`: without it, nvcc compiles the host code (including the CPU check) wi
 ./my_tc data/data_7035.txt     # one graph file: one edge per line, "source target"
 ```
 
-The last lines of the output give the result, the GPU loop time, the CPU time and `CPU check: ... -> CORRECT`.
+The last lines of the output give the result, the GPU loop time, the CPU time and `CPU check: ... -> CORRECT`. `cpu_seminaive` takes the same arguments and prints the result and its loop time.
 
 ## Results
 
-NVIDIA RTX 4070 Laptop GPU (8 GB), CUDA 13.4, Windows 11; Intel Core i9-13900H. Built with `nvcc -O3`. GPU time = the iteration loop (file reading and index build excluded); CPU = single-threaded depth-first search in the same program. Each number is the fastest of 3 runs. All 13 results match the CPU check. Full data: [`results/benchmark.csv`](results/benchmark.csv) (fastest runs) and [`results/runs.csv`](results/runs.csv) (every run, with GPU temperatures).
+NVIDIA RTX 4070 Laptop GPU (8 GB), CUDA 13.4, Windows 11; Intel Core i9-13900H. Three versions, all single program runs:
 
-![GPU vs CPU time per graph](results/gpu_vs_cpu.png)
+- **GPU**: `my_tc.cu` (semi-naïve), built with `nvcc -O3`.
+- **CPU semi-naïve**: `cpu_seminaive.cpp`, the same algorithm on one core, built with `cl /O2`.
+- **CPU DFS**: the depth-first search check inside `my_tc.cu`, one core.
 
-| Graph | Edges | TC paths | Rounds | GPU (ms) | CPU (ms) | Faster |
-|---|---:|---:|---:|---:|---:|---|
-| wiki-Vote | 103,689 | 11,947,132 | 10 | 616.5 | 283.9 | CPU 2.2× |
-| ego-Facebook | 88,234 | 2,508,102 | 17 | 148.8 | 66.1 | CPU 2.3× |
-| CA-HepTh | 51,971 | 74,619,885 | 18 | 1,231.7 | 1,931.4 | **GPU 1.6×** |
-| p2p-Gnutella09 | 26,013 | 21,402,960 | 20 | 288.9 | 297.4 | about equal |
-| p2p-Gnutella04 | 39,994 | 47,059,527 | 26 | 729.3 | 802.3 | about equal |
-| cti | 48,232 | 6,859,653 | 53 | 196.8 | 40.9 | CPU 4.8× |
-| TG.cedge (road) | 23,874 | 481,121 | 58 | 38.9 | 4.1 | CPU 9.5× |
-| OL.cedge (road) | 7,035 | 146,120 | 64 | 23.3 | 0.9 | CPU 26× |
-| fe_sphere (mesh) | 49,152 | 78,557,912 | 188 | 4,244.7 | 855.9 | CPU 5.0× |
-| fe_body (mesh) | 163,734 | 156,120,489 | 188 | 9,411.7 | 2,425.9 | CPU 3.9× |
-| cal.cedge (road) | 21,693 | 501,755 | 195 | 123.9 | 2.8 | CPU 44× |
-| SF.cedge (road) | 223,001 | 80,498,014 | 287 | 6,334.7 | 823.3 | CPU 7.7× |
-| luxembourg_osm (road) | 119,666 | 5,022,084 | 426 | 979.7 | 27.8 | CPU 35× |
+GPU and CPU semi-naïve times cover the iteration loop (file reading and index build excluded). Each number is the fastest of 3 runs. All three versions find the same number of paths on all 13 graphs. Full data: [`results/benchmark.csv`](results/benchmark.csv) (fastest runs), [`results/runs.csv`](results/runs.csv) (every GPU + DFS run, with GPU temperatures) and [`results/cpu_seminaive.csv`](results/cpu_seminaive.csv) (every CPU semi-naïve run).
 
-**Finding: depth decides how far the GPU falls behind.** At this scale an optimized CPU search is hard to beat. On graphs that close in 10–26 rounds the GPU keeps up: it wins on CA-HepTh (1.6×) and ties on both p2p-Gnutella graphs. On graphs that need 53+ rounds the CPU is 3.9–44× faster. Every round, the GPU code re-merges the whole known set (`set_difference` reads it, `set_union` rewrites it) and pays fixed costs (allocations, kernel launches, a host sync), so its work grows with *rounds × result size*. The CPU search visits each reachable pair once, however deep the graph. CA-HepTh and fe_sphere show it cleanly: nearly the same closure size (75M vs 79M paths), but 18 vs 188 rounds, and the GPU takes 3.4× longer on fe_sphere while the CPU is faster on it. The obvious next step is to stop re-merging the full result every round.
+![Time per graph: GPU, CPU semi-naive, CPU DFS](results/times_bars.png)
+
+| Graph | Rounds | TC paths | GPU (ms) | CPU semi-naïve (ms) | CPU DFS (ms) | GPU vs same algorithm | GPU vs DFS |
+|---|---:|---:|---:|---:|---:|---|---|
+| wiki-Vote | 10 | 11,947,132 | 616.5 | 14,081.0 | 283.9 | GPU 22.8× | DFS 2.2× |
+| ego-Facebook | 17 | 2,508,102 | 148.8 | 2,551.5 | 66.1 | GPU 17.1× | DFS 2.3× |
+| CA-HepTh | 18 | 74,619,885 | 1,231.7 | 33,218.5 | 1,931.4 | GPU 27.0× | **GPU 1.6×** |
+| p2p-Gnutella09 | 20 | 21,402,960 | 288.9 | 4,896.4 | 297.4 | GPU 16.9× | about equal |
+| p2p-Gnutella04 | 26 | 47,059,527 | 729.3 | 14,736.4 | 802.3 | GPU 20.2× | about equal |
+| cti | 53 | 6,859,653 | 196.8 | 1,386.3 | 40.9 | GPU 7.0× | DFS 4.8× |
+| TG.cedge (road) | 58 | 481,121 | 38.9 | 81.9 | 4.1 | GPU 2.1× | DFS 9.5× |
+| OL.cedge (road) | 64 | 146,120 | 23.3 | 26.3 | 0.9 | GPU 1.1× | DFS 26× |
+| fe_sphere (mesh) | 188 | 78,557,912 | 4,244.7 | 42,007.1 | 855.9 | GPU 9.9× | DFS 5.0× |
+| fe_body (mesh) | 188 | 156,120,489 | 9,411.7 | 99,649.0 | 2,425.9 | GPU 10.6× | DFS 3.9× |
+| cal.cedge (road) | 195 | 501,755 | 123.9 | 226.6 | 2.8 | GPU 1.8× | DFS 44× |
+| SF.cedge (road) | 287 | 80,498,014 | 6,334.7 | 57,535.0 | 823.3 | GPU 9.1× | DFS 7.7× |
+| luxembourg_osm (road) | 426 | 5,022,084 | 979.7 | 6,176.1 | 27.8 | GPU 6.3× | DFS 35× |
+
+**Findings.**
+
+1. **The GPU accelerates the algorithm on every graph:** 17–27× faster than the same semi-naïve code on one CPU core on the five shallow graphs (10–26 rounds), 1.1–11× on the eight deep ones.
+2. **The algorithm itself is costly:** on the CPU, semi-naïve evaluation takes 16–222× longer than DFS, most on deep graphs (81× on cal.cedge, 222× on luxembourg_osm).
+3. **The GPU beats DFS only where (1) outweighs (2)**, since GPU-over-DFS = speedup ÷ extra work. That happens once, on CA-HepTh (27× vs 17×, a 1.6× win). The p2p graphs roughly cancel, and DFS is 2.2–44× faster on the other ten graphs.
+
+![GPU speedup vs extra work of semi-naive](results/speedup_vs_overhead.png)
+
+**Why depth matters.** Each GPU round pays fixed costs (allocations, about eight kernel and Thrust launches, a host sync) that small rounds cannot hide, and it re-merges the *whole* known set (`set_difference` reads it, `set_union` rewrites it), so the work grows with *rounds × result size*. DFS visits each reachable pair once, however deep the graph. CA-HepTh and fe_sphere show it cleanly: nearly the same closure size (75M vs 79M paths), but 18 vs 188 rounds, and the GPU takes 3.4× longer on fe_sphere while DFS is faster on it. The obvious next step is to stop re-merging the full result every round.
 
 ## Data
 

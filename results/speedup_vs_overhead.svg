@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="834" viewBox="0 0 1000 834">
+<rect width="1000" height="834" fill="#ffffff"/>
+<text x="24.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">The GPU speeds up semi-naïve evaluation, but it does far more work than DFS</text>
+<text x="24.0" y="64.0" font-size="15" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Graphs ordered by rounds · the GPU beats DFS only where the blue dot is right of the orange one · log scale</text>
+<circle cx="31" cy="96" r="6" fill="#257de0"/>
+<text x="44.0" y="101.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GPU speedup over CPU, same algorithm</text>
+<circle cx="361" cy="96" r="6" fill="#f47230"/>
+<text x="374.0" y="101.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Extra work of semi-naïve vs DFS (CPU)</text>
+<line x1="170.0" y1="116" x2="170.0" y2="774" stroke="#e7e7e7" stroke-width="1"/>
+<text x="170.0" y="796.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1×</text>
+<line x1="370.0" y1="116" x2="370.0" y2="774" stroke="#e7e7e7" stroke-width="1"/>
+<text x="370.0" y="796.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10×</text>
+<line x1="570.0" y1="116" x2="570.0" y2="774" stroke="#e7e7e7" stroke-width="1"/>
+<text x="570.0" y="796.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100×</text>
+<line x1="770.0" y1="116" x2="770.0" y2="774" stroke="#e7e7e7" stroke-width="1"/>
+<text x="770.0" y="796.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1000×</text>
+<text x="470.0" y="820.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">ratio (log scale)</text>
+<text x="156.0" y="154.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">wiki-Vote</text>
+<line x1="441.7" y1="149.0" x2="509.1" y2="149.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="509.1" cy="149.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>wiki-Vote: semi-naive does 50× the work of DFS</title></circle>
+<circle cx="441.7" cy="149.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>wiki-Vote: GPU 23× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="151.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 2.2× faster</text>
+<text x="790.0" y="166.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10 rounds · 23× vs 50×</text>
+<text x="156.0" y="204.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">ego-Facebook</text>
+<line x1="416.8" y1="199.0" x2="487.3" y2="199.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="487.3" cy="199.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>ego-Facebook: semi-naive does 39× the work of DFS</title></circle>
+<circle cx="416.8" cy="199.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>ego-Facebook: GPU 17× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="201.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 2.3× faster</text>
+<text x="790.0" y="216.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">17 rounds · 17× vs 39×</text>
+<text x="156.0" y="254.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">CA-HepTh</text>
+<line x1="417.1" y1="249.0" x2="456.2" y2="249.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="417.1" cy="249.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>CA-HepTh: semi-naive does 17× the work of DFS</title></circle>
+<circle cx="456.2" cy="249.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>CA-HepTh: GPU 27× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="251.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GPU beats DFS 1.6×</text>
+<text x="790.0" y="266.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">18 rounds · 27× vs 17×</text>
+<text x="156.0" y="304.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">p2p-Gnutella09</text>
+<circle cx="413.3" cy="305.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>p2p-Gnutella09: semi-naive does 16× the work of DFS</title></circle>
+<circle cx="415.8" cy="293.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>p2p-Gnutella09: GPU 17× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="301.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GPU ≈ DFS</text>
+<text x="790.0" y="316.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">20 rounds · 17× vs 16×</text>
+<text x="156.0" y="354.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">p2p-Gnutella04</text>
+<circle cx="422.8" cy="355.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>p2p-Gnutella04: semi-naive does 18× the work of DFS</title></circle>
+<circle cx="431.1" cy="343.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>p2p-Gnutella04: GPU 20× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="351.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GPU ≈ DFS</text>
+<text x="790.0" y="366.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">26 rounds · 20× vs 18×</text>
+<text x="156.0" y="404.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">cti</text>
+<line x1="339.6" y1="399.0" x2="476.0" y2="399.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="476.0" cy="399.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>cti: semi-naive does 34× the work of DFS</title></circle>
+<circle cx="339.6" cy="399.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>cti: GPU 7.0× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="401.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 4.8× faster</text>
+<text x="790.0" y="416.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">53 rounds · 7.0× vs 34×</text>
+<text x="156.0" y="454.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">TG.cedge</text>
+<line x1="234.7" y1="449.0" x2="430.1" y2="449.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="430.1" cy="449.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>TG.cedge: semi-naive does 20× the work of DFS</title></circle>
+<circle cx="234.7" cy="449.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>TG.cedge: GPU 2.1× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="451.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 9.5× faster</text>
+<text x="790.0" y="466.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">58 rounds · 2.1× vs 20×</text>
+<text x="156.0" y="504.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">OL.cedge</text>
+<line x1="180.5" y1="499.0" x2="463.1" y2="499.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="463.1" cy="499.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>OL.cedge: semi-naive does 29× the work of DFS</title></circle>
+<circle cx="180.5" cy="499.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>OL.cedge: GPU 1.1× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="501.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 26× faster</text>
+<text x="790.0" y="516.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">64 rounds · 1.1× vs 29×</text>
+<text x="156.0" y="554.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">fe_sphere</text>
+<line x1="369.1" y1="549.0" x2="508.2" y2="549.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="508.2" cy="549.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>fe_sphere: semi-naive does 49× the work of DFS</title></circle>
+<circle cx="369.1" cy="549.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>fe_sphere: GPU 9.9× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="551.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 5.0× faster</text>
+<text x="790.0" y="566.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">188 rounds · 9.9× vs 49×</text>
+<text x="156.0" y="604.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">fe_body</text>
+<line x1="375.0" y1="599.0" x2="492.7" y2="599.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="492.7" cy="599.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>fe_body: semi-naive does 41× the work of DFS</title></circle>
+<circle cx="375.0" cy="599.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>fe_body: GPU 11× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="601.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 3.9× faster</text>
+<text x="790.0" y="616.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">188 rounds · 11× vs 41×</text>
+<text x="156.0" y="654.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">cal.cedge</text>
+<line x1="222.4" y1="649.0" x2="551.6" y2="649.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="551.6" cy="649.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>cal.cedge: semi-naive does 81× the work of DFS</title></circle>
+<circle cx="222.4" cy="649.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>cal.cedge: GPU 1.8× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="651.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 44× faster</text>
+<text x="790.0" y="666.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">195 rounds · 1.8× vs 81×</text>
+<text x="156.0" y="704.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">SF.cedge</text>
+<line x1="361.6" y1="699.0" x2="538.9" y2="699.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="538.9" cy="699.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>SF.cedge: semi-naive does 70× the work of DFS</title></circle>
+<circle cx="361.6" cy="699.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SF.cedge: GPU 9.1× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="701.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 7.7× faster</text>
+<text x="790.0" y="716.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">287 rounds · 9.1× vs 70×</text>
+<text x="156.0" y="754.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">luxembourg_osm</text>
+<line x1="329.9" y1="749.0" x2="639.3" y2="749.0" stroke="#c2c2c2" stroke-width="2"/>
+<circle cx="639.3" cy="749.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>luxembourg_osm: semi-naive does 222× the work of DFS</title></circle>
+<circle cx="329.9" cy="749.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>luxembourg_osm: GPU 6.3× faster than CPU semi-naive</title></circle>
+<text x="790.0" y="751.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">DFS 35× faster</text>
+<text x="790.0" y="766.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">426 rounds · 6.3× vs 222×</text>
+</svg>
